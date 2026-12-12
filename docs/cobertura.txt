@@ -1,62 +1,88 @@
 Reporte de cobertura - Fuma (npm run test:coverage)
-Fecha: 2026-10-28
-
-=============================== Coverage summary ===============================
-Statements   : 96.18% ( 328/341 )
-Branches     : 90.69% ( 156/172 )
-Functions    : 95.83% ( 138/144 )
-Lines        : 95.85% ( 301/314 )
-================================================================================
+Fecha: 2026-12-12
+Resultado: 228 de 228 pruebas aprobadas (Chrome Headless)
 
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   96.18 |    90.69 |   95.83 |   95.85 |                   
+All files          |   97.18 |    94.87 |   94.23 |   97.77 |                   
  src               |     100 |      100 |     100 |     100 |                   
   App.jsx          |     100 |      100 |     100 |     100 |                   
- src/components    |   95.78 |    96.15 |   91.66 |    95.5 |                   
+ src/components    |   94.33 |    94.94 |   87.38 |   96.33 |                   
   ...taMensaje.jsx |     100 |      100 |     100 |     100 |                   
   ...aBusqueda.jsx |     100 |      100 |     100 |     100 |                   
   ...avegacion.jsx |     100 |      100 |   83.33 |     100 |                   
   ...ormulario.jsx |     100 |      100 |     100 |     100 |                   
+  CampoSelect.jsx  |     100 |    81.81 |     100 |     100 | 13-16             
+  ...lleBoleta.jsx |     100 |      100 |     100 |     100 |                   
+  EstadoCarga.jsx  |     100 |      100 |     100 |     100 |                   
   ...ategorias.jsx |     100 |      100 |     100 |     100 |                   
-  ...oCheckout.jsx |   89.47 |      100 |   83.33 |   88.23 | 47,58             
-  ...arioLogin.jsx |     100 |      100 |     100 |     100 |                   
-  ...oProducto.jsx |    90.9 |     92.3 |   83.33 |      90 | 59,64             
+  ...oCheckout.jsx |   89.47 |      100 |   83.33 |   88.23 | 54,65             
+  ...oContacto.jsx |   93.75 |    94.44 |   84.61 |   96.29 | 74                
+  ...arioLogin.jsx |   88.23 |      100 |   71.42 |   92.85 | 43                
+  ...oProducto.jsx |   88.46 |    80.76 |      80 |    87.5 | 73,83-89          
+  ...ioUsuario.jsx |   93.02 |    98.07 |   85.71 |     100 | 113               
   ItemCarrito.jsx  |     100 |      100 |     100 |     100 |                   
+  LayoutAdmin.jsx  |     100 |      100 |     100 |     100 |                   
   ...Productos.jsx |     100 |      100 |     100 |     100 |                   
   PieDePagina.jsx  |     100 |      100 |     100 |     100 |                   
   ...oProducto.jsx |     100 |      100 |     100 |     100 |                   
   ...menPedido.jsx |     100 |      100 |     100 |     100 |                   
-  RutaAdmin.jsx    |     100 |      100 |     100 |     100 |                   
+  ...Protegida.jsx |     100 |      100 |     100 |     100 |                   
   ...rCantidad.jsx |     100 |      100 |     100 |     100 |                   
-  ...ctosAdmin.jsx |     100 |       75 |     100 |     100 | 8                 
+  ...ctosAdmin.jsx |     100 |    91.66 |   85.71 |     100 | 16                
   ...aProducto.jsx |     100 |      100 |     100 |     100 |                   
- src/context       |    90.9 |    85.71 |     100 |      90 |                   
-  AuthContext.jsx  |   90.47 |       90 |     100 |   90.47 | 14,57             
+ src/context       |   92.18 |    72.22 |   96.42 |   91.22 |                   
+  AuthContext.jsx  |   92.68 |    71.42 |   93.75 |    92.1 | 41-42,95          
   ...toContext.jsx |    91.3 |       75 |     100 |   89.47 | 14,62             
- src/data          |     100 |      100 |     100 |     100 |                   
-  baseDeDatos.js   |     100 |      100 |     100 |     100 |                   
-  ...sIniciales.js |     100 |      100 |     100 |     100 |                   
- src/pages         |   95.29 |    77.77 |      96 |      95 |                   
+ src/hooks         |     100 |       80 |     100 |     100 |                   
+  useCargar.js     |     100 |       80 |     100 |     100 | 22                
+ src/pages         |   98.75 |    94.69 |   98.71 |   98.63 |                   
   PaginaAdmin.jsx  |     100 |      100 |     100 |     100 |                   
-  ...ormulario.jsx |    90.9 |       90 |     100 |    90.9 | 14                
+  ...minInicio.jsx |     100 |      100 |     100 |     100 |                   
+  ...nMensajes.jsx |     100 |      100 |     100 |     100 |                   
+  ...ormulario.jsx |     100 |    93.75 |     100 |     100 | 45                
+  ...ormulario.jsx |     100 |    92.85 |     100 |     100 | 41                
+  ...nUsuarios.jsx |     100 |    83.33 |     100 |     100 | 22,61             
+  PaginaBlog.jsx   |     100 |      100 |     100 |     100 |                   
+  ...ogDetalle.jsx |     100 |      100 |     100 |     100 |                   
+  ...taDetalle.jsx |     100 |      100 |     100 |     100 |                   
+  ...naBoletas.jsx |     100 |      100 |     100 |     100 |                   
   ...naCarrito.jsx |     100 |      100 |     100 |     100 |                   
-  ...ategorias.jsx |     100 |       50 |     100 |     100 | 21                
-  ...aCheckout.jsx |   93.75 |       75 |     100 |   93.75 | 20                
-  ...raExitosa.jsx |     100 |       75 |     100 |     100 | 23                
+  ...ategorias.jsx |     100 |      100 |     100 |     100 |                   
+  ...aCheckout.jsx |     100 |      100 |     100 |     100 |                   
+  ...raExitosa.jsx |     100 |      100 |     100 |     100 |                   
   ...raFallida.jsx |     100 |      100 |     100 |     100 |                   
-  ...eProducto.jsx |   85.71 |      100 |      50 |   85.71 | 33                
+  ...aContacto.jsx |     100 |       75 |     100 |     100 | 20                
+  ...eProducto.jsx |    87.5 |      100 |   66.66 |   85.71 | 38                
   PaginaInicio.jsx |     100 |      100 |     100 |     100 |                   
-  PaginaLogin.jsx  |   91.66 |     62.5 |     100 |   91.66 | 24                
+  PaginaLogin.jsx  |   84.61 |    83.33 |     100 |   84.61 | 18-19             
+  ...isCompras.jsx |     100 |      100 |     100 |     100 |                   
   ...ncontrada.jsx |     100 |      100 |     100 |     100 |                   
+  ...aNosotros.jsx |     100 |      100 |     100 |     100 |                   
   ...naOfertas.jsx |     100 |      100 |     100 |     100 |                   
   ...Productos.jsx |     100 |      100 |     100 |     100 |                   
- src/utils         |   98.52 |    92.85 |     100 |   98.36 |                   
+  ...aRegistro.jsx |     100 |       75 |     100 |     100 | 22                
+  ...inPermiso.jsx |     100 |      100 |     100 |     100 |                   
+  ...toDetalle.jsx |     100 |      100 |     100 |     100 |                   
+  ...Productos.jsx |     100 |      100 |     100 |     100 |                   
+ src/services      |   96.42 |     93.1 |   96.77 |   98.18 |                   
+  api.js           |   96.42 |     93.1 |   96.77 |   98.18 | 11                
+ src/utils         |     100 |     97.8 |     100 |     100 |                   
   carrito.js       |     100 |     87.5 |     100 |     100 | 12                
   constantes.js    |     100 |      100 |     100 |     100 |                   
+  contenido.js     |     100 |      100 |     100 |     100 |                   
+  fechas.js        |     100 |      100 |     100 |     100 |                   
   filtros.js       |     100 |      100 |     100 |     100 |                   
-  pago.js          |     100 |       75 |     100 |     100 | 5                 
   precios.js       |     100 |      100 |     100 |     100 |                   
-  validaciones.js  |   96.42 |    94.73 |     100 |   96.29 | 55                
+  regiones.js      |     100 |      100 |     100 |     100 |                   
+  roles.js         |     100 |      100 |     100 |     100 |                   
+  validaciones.js  |     100 |    98.12 |     100 |     100 | 46,76,143         
 -------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.18% ( 760/782 )
+Branches     : 94.87% ( 537/566 )
+Functions    : 94.23% ( 278/295 )
+Lines        : 97.77% ( 702/718 )
+================================================================================
