@@ -1,6 +1,13 @@
 # Fuma · Tienda de ropa
 
-Tienda online de ropa desarrollada con React para la Evaluación Parcial 2 de DSY1104 (Desarrollo Fullstack II). En la Evaluación Parcial 3 el frontend se conecta por `fetch` a un backend en Spring Boot con MySQL (repositorio `trabajo-DESARROLLO-FULLSTACK-II_001D-backend`). Todos los datos (productos, categorías, usuarios y boletas) vienen del backend.
+Tienda online de ropa desarrollada con React para DSY1104 (Desarrollo Fullstack II, sección 001D). El frontend se conecta por `fetch` a un backend en Spring Boot con MySQL (repositorio `trabajo-DESARROLLO-FULLSTACK-II_001D-backend`). Todos los datos (productos, categorías, usuarios, boletas y mensajes) vienen del backend. Esta versión corresponde a la Evaluación Final Transversal (EFT).
+
+## Integrantes
+| Integrante | GitHub | Aporte en la EFT |
+|---|---|---|
+| Vicente Mendoza | vicemendoza1408 | Registro, mantenedor de usuarios, validación de RUN y correos, Mis compras |
+| Isai Sepúlveda | isai683 | Inventario (código, stock y stock crítico), reglas del login, panel con menú lateral, cobertura |
+| Martín Mariñán | Martin7341 | Portada, Nosotros con video, Blog, Contacto y mensajes, animaciones, manual de usuario y ERS final |
 
 ## Repositorios del proyecto
 | Repositorio | Contenido | Enlace |
@@ -11,11 +18,14 @@ Tienda online de ropa desarrollada con React para la Evaluación Parcial 2 de DS
 Para probar el sistema completo hay que levantar primero el backend (puerto 8080) y después este frontend (puerto 5173). La documentación de la API (Swagger) queda en http://localhost:8080/swagger-ui.html cuando el backend está corriendo.
 
 ## Funcionalidades
+- Portada con la información de la tienda y productos destacados; páginas Nosotros (con video), Blog (3 artículos con detalle) y Contacto (con mapa).
+- Registro de usuarios con RUN, región y comuna (datos del Anexo 2) y validación en tiempo real.
 - Catálogo con búsqueda por nombre, categorías, ofertas y detalle de producto.
 - Carrito de compras (agregar, cambiar cantidad, eliminar, vaciar) que se conserva al recargar.
 - Inicio de sesión con JWT para tres roles (cliente, vendedor y administrador) y sesión que se conserva al recargar.
 - Checkout con validación, retiro en tienda o despacho, pago simulado en el backend y página de compra exitosa o fallida.
-- Panel de administración protegido: crear, editar y eliminar productos (CRUD) con la API.
+- Panel de administración con menú lateral: resumen, mantenedor de productos (código, stock y alerta de stock crítico), mantenedor de usuarios, boletas y mensajes de contacto.
+- Mis compras: el cliente ve el historial de sus boletas.
 - Vista del vendedor: productos y boletas en modo consulta (lista y detalle).
 - Restricciones por rol: cada rol ve solo su menú y sus páginas; el backend rechaza lo demás (401 y 403).
 - Diseño responsivo con Bootstrap (móvil, tablet y escritorio).
@@ -49,9 +59,11 @@ Los usuarios viven en la base de datos del backend (con la contraseña cifrada);
 
 | Rol | Correo | Contraseña |
 |---|---|---|
-| Cliente | `cliente@fuma.cl` | `cliente123` |
-| Vendedor | `vendedor@fuma.cl` | `vendedor123` |
-| Administrador | `admin@fuma.cl` | `admin123` |
+| Cliente | `cliente@gmail.com` | `cliente123` |
+| Vendedor | `vendedor@duoc.cl` | `vende123` |
+| Administrador | `admin@duoc.cl` | `admin123` |
+
+Según el Anexo 1, el login solo acepta correos `@duoc.cl`, `@profesor.duoc.cl` y `@gmail.com`, y contraseñas de 4 a 10 caracteres. Si la base de datos se creó con una versión anterior, hay que borrarla (`DROP DATABASE fuma_db;`) para que el backend vuelva a cargar estos usuarios.
 
 El pago es simulado: una tarjeta de 16 dígitos que empieza con `0000` es rechazada; cualquier otra tarjeta válida (por ejemplo `4111 1111 1111 1111`) es aprobada.
 
@@ -66,6 +78,9 @@ El carrito y el token de la sesión se guardan en `localStorage`; para empezar d
 | Ruta | Página | Quién puede entrar |
 |---|---|---|
 | `/` | Inicio | Todos |
+| `/nosotros`, `/blog`, `/blog/:id` y `/contacto` | Nosotros, blog y contacto | Todos |
+| `/registro` | Registro de cliente | Todos |
+| `/mis-compras` | Historial de compras | Cliente y administrador |
 | `/productos` y `/productos/:id` | Catálogo y detalle | Todos |
 | `/categorias` y `/categorias/:idCategoria` | Productos por categoría | Todos |
 | `/ofertas` | Productos con descuento | Todos |
@@ -73,7 +88,10 @@ El carrito y el token de la sesión se guardan en `localStorage`; para empezar d
 | `/login` | Inicio de sesión | Todos |
 | `/checkout` y `/compra-exitosa/:idPedido` | Finalizar compra y confirmación | Cliente y administrador (con sesión) |
 | `/compra-fallida` | Pago rechazado | Todos |
-| `/admin`, `/admin/productos/nuevo` y `/admin/productos/:id/editar` | Administración de productos | Administrador |
+| `/admin` | Resumen del panel (menú lateral) | Administrador |
+| `/admin/productos`, `/admin/productos/nuevo` y `/admin/productos/:id/editar` | Mantenedor de productos | Administrador |
+| `/admin/usuarios`, `/admin/usuarios/nuevo` y `/admin/usuarios/:id/editar` | Mantenedor de usuarios | Administrador |
+| `/admin/mensajes` | Mensajes de contacto | Administrador |
 | `/boletas` y `/boletas/:id` | Lista y detalle de boletas | Vendedor y administrador |
 | `/vendedor/productos` y `/vendedor/productos/:id` | Productos en modo consulta | Vendedor y administrador |
 
@@ -96,7 +114,7 @@ src/
 ```
 
 ## Pruebas
-Hay 162 pruebas unitarias en 21 archivos. Karma carga todos los archivos `*.spec.js` y `*.spec.jsx` de `src/tests/`; para agregar una prueba basta con crear un archivo con ese nombre.
+Hay 228 pruebas unitarias. Cobertura: 97,2 % de sentencias, 94,9 % de ramas, 94,2 % de funciones y 97,8 % de líneas. Karma carga todos los archivos `*.spec.js` y `*.spec.jsx` de `src/tests/`; para agregar una prueba basta con crear un archivo con ese nombre.
 
 Las pruebas **no necesitan el backend encendido**: `src/tests/ayudas.js` reemplaza `fetch` por una versión falsa (`simularApi`) que responde lo que cada prueba indica. Así se prueban las páginas, `services/api.js` y la sesión completos, incluyendo los errores 400, 401, 402, 403 y 404 y el caso de backend apagado.
 
@@ -110,10 +128,15 @@ Las pruebas **no necesitan el backend encendido**: `src/tests/ayudas.js` reempla
 | `paginasCatalogo.spec.jsx` | Productos, categorías, ofertas y detalle con datos de la API |
 | `adminCrud.spec.jsx` | Panel del administrador: listar, crear, editar y eliminar (incluye producto con ventas) |
 | `boletas.spec.jsx`, `vendedor.spec.jsx` | Boletas (lista, detalle, compra exitosa, 403) y vista del vendedor |
+| `usuarios.spec.jsx`, `validacionesUsuario.spec.js` | Registro, mantenedor de usuarios, RUN, región y comuna |
+| `inventarioLogin.spec.jsx` | Stock crítico, panel con menú lateral y reglas del login |
+| `contenidoContacto.spec.jsx`, `PaginaInicio.spec.jsx` | Portada, Nosotros, Blog, Contacto y mensajes |
 | `carga.spec.jsx` | `useCargar` y `EstadoCarga` |
 | Resto | Lógica pura (precios, carrito, filtros, validaciones) y componentes de la tienda |
 
 ## Documentación
+
+Entregas anteriores:
 - `docs/ERS-V2.md` y `docs/ERS-V2.docx`: especificación de requisitos de software (versión 2).
 - `docs/Informe-Frontend.md` y `docs/Informe-Frontend.docx`: informe técnico del frontend (React, props y estado, Bootstrap responsivo, cómo se conecta todo).
 - `docs/Documento-Testing.md` y `docs/Documento-Testing.docx`: documento de testing y cobertura.
