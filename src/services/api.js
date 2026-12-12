@@ -194,3 +194,23 @@ export function apiActualizarUsuario(id, datos) {
 export function apiEliminarUsuario(id) {
   return solicitar(`/usuarios/${id}`, { metodo: "DELETE" });
 }
+
+// ---------- Contacto ----------
+
+// Envía un mensaje desde la página Contacto (público).
+export function apiEnviarContacto(datos) {
+  return solicitar("/contacto", { metodo: "POST", cuerpo: datos });
+}
+
+// Mensajes recibidos, del más nuevo al más antiguo (solo ADMIN).
+export function apiMensajes() {
+  return solicitar("/contacto");
+}
+
+export function apiMarcarMensaje(id, leido) {
+  return solicitar(`/contacto/${id}?leido=${leido}`, { metodo: "PATCH" });
+}
+
+export function apiEliminarMensaje(id) {
+  return solicitar(`/contacto/${id}`, { metodo: "DELETE" });
+}

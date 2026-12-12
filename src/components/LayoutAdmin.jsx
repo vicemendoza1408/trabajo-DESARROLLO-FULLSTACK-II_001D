@@ -6,6 +6,7 @@ export const MENU_ADMIN = [
   { ruta: "/admin", texto: "Inicio", icono: "▦", fin: true },
   { ruta: "/admin/productos", texto: "Productos", icono: "👕" },
   { ruta: "/admin/usuarios", texto: "Usuarios", icono: "👤" },
+  { ruta: "/admin/mensajes", texto: "Mensajes", icono: "✉" },
   { ruta: "/boletas", texto: "Boletas", icono: "🧾" },
 ];
 

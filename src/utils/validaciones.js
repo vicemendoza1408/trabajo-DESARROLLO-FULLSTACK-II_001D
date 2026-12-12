@@ -222,3 +222,29 @@ export function validarLogin(correo, contrasena) {
   }
   return errores;
 }
+
+// ---------- Contacto (reglas del enunciado) ----------
+// Nombre: obligatorio, máximo 100. Correo: opcional, máximo 100 y dominio permitido. Comentario: obligatorio, máximo 500.
+export const MAXIMO_COMENTARIO = 500;
+
+export function validarContacto(datos) {
+  const errores = {};
+  const nombre = (datos.nombre || "").trim();
+  const correo = (datos.correo || "").trim();
+  const comentario = (datos.comentario || "").trim();
+
+  if (nombre === "") {
+    errores.nombre = "Ingresa tu nombre.";
+  } else if (nombre.length > 100) {
+    errores.nombre = "El nombre puede tener como máximo 100 caracteres.";
+  }
+  if (correo !== "" && !esCorreoPermitido(correo)) {
+    errores.correo = MENSAJE_CORREO;
+  }
+  if (comentario === "") {
+    errores.comentario = "Escribe tu comentario.";
+  } else if (comentario.length > MAXIMO_COMENTARIO) {
+    errores.comentario = `El comentario puede tener como máximo ${MAXIMO_COMENTARIO} caracteres.`;
+  }
+  return errores;
+}
