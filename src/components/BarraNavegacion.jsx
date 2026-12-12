@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { ROLES } from "../utils/constantes.js";
 
 // Barra de navegación responsiva de Fuma. El menú depende del rol:
-//   - Cliente o sin sesión: Productos, Categorías, Ofertas y Carrito.
+//   - Cliente o sin sesión: Productos, Categorías, Ofertas, Blog, Nosotros, Contacto y Carrito.
 //   - Vendedor: solo Productos y Boletas (no ve la tienda, el carrito ni la administración).
 //   - Administrador: lo de la tienda, más Administración y Boletas.
 // Props:
@@ -35,7 +35,8 @@ export default function BarraNavegacion({ cantidadCarrito, usuario = null, onCer
   return (
     <nav className="navbar navbar-expand-lg navbar-dark fuma-navbar">
       <div className="container">
-        <Link className="navbar-brand fw-bold" to={esVendedor ? "/boletas" : "/"} onClick={cerrarMenu}>
+        <Link className="navbar-brand fw-bold d-flex align-items-center gap-2" to={esVendedor ? "/boletas" : "/"} onClick={cerrarMenu}>
+          <img src="/img/logo-fuma.svg" alt="" width="32" height="32" />
           Fuma
         </Link>
 
@@ -70,6 +71,15 @@ export default function BarraNavegacion({ cantidadCarrito, usuario = null, onCer
                 </li>
                 <li className="nav-item">
                   <NavLink className="nav-link" to="/ofertas" onClick={cerrarMenu}>Ofertas</NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/blog" onClick={cerrarMenu}>Blog</NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/nosotros" onClick={cerrarMenu}>Nosotros</NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/contacto" onClick={cerrarMenu}>Contacto</NavLink>
                 </li>
                 <li className="nav-item">
                   <NavLink className="nav-link" to="/carrito" onClick={cerrarMenu}>

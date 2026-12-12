@@ -54,3 +54,79 @@ body {
   background-color: #f9fafb;
   font-weight: 600;
 }
+
+/* ---------- Animaciones y transiciones ---------- */
+
+/* Cada página entra con un leve desvanecimiento hacia arriba al navegar. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.transicion-pagina,
+.aparecer {
+  animation: aparecer 0.35s ease-out;
+}
+
+/* Tarjetas y botones reaccionan al pasar el mouse. */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.btn {
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Respeta a quienes prefieren menos movimiento en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+  .transicion-pagina,
+  .aparecer,
+  .card,
+  .btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- Portada, blog y pie ---------- */
+
+.portada {
+  background: linear-gradient(135deg, #f9fafb 0%, #fde7df 100%);
+}
+
+.portada-imagen {
+  max-height: 380px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.imagen-articulo {
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.enlace-pie {
+  color: #f9fafb;
+  text-decoration: none;
+}
+
+.enlace-pie:hover,
+.enlace-pie:focus {
+  color: var(--fuma-color-acento);
+  text-decoration: underline;
+}

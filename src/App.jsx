@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import BarraNavegacion from "./components/BarraNavegacion.jsx";
 import { useCarrito } from "./context/CarritoContext.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
@@ -27,6 +27,11 @@ import PaginaVendedorProductoDetalle from "./pages/PaginaVendedorProductoDetalle
 import RutaProtegida from "./components/RutaProtegida.jsx";
 import LayoutAdmin from "./components/LayoutAdmin.jsx";
 import PaginaAdminInicio from "./pages/PaginaAdminInicio.jsx";
+import PaginaAdminMensajes from "./pages/PaginaAdminMensajes.jsx";
+import PaginaNosotros from "./pages/PaginaNosotros.jsx";
+import PaginaBlog from "./pages/PaginaBlog.jsx";
+import PaginaBlogDetalle from "./pages/PaginaBlogDetalle.jsx";
+import PaginaContacto from "./pages/PaginaContacto.jsx";
 import { ROLES } from "./utils/constantes.js";
 
 // Qué roles pueden usar cada grupo de rutas protegidas.
@@ -38,11 +43,15 @@ const PERSONAL = [ROLES.VENDEDOR, ROLES.ADMIN];
 export default function App() {
   const { cantidadTotal } = useCarrito();
   const { usuario, cerrarSesion } = useAuth();
+  // La clave cambia con la ruta: así React vuelve a montar el contenido y se repite la animación de entrada.
+  const { pathname } = useLocation();
 
   return (
     <>
-      <BarraNavegacion cantidadCarrito={cantidadTotal} usuario={usuario} onCerrarSesion={cerrarSesion} />
-      <main className="flex-grow-1">
+      <header>
+        <BarraNavegacion cantidadCarrito={cantidadTotal} usuario={usuario} onCerrarSesion={cerrarSesion} />
+      </header>
+      <main className="flex-grow-1 transicion-pagina" key={pathname.startsWith("/admin") ? "/admin" : pathname}>
         <Routes>
           <Route path="/" element={<PaginaInicio />} />
           <Route path="/productos" element={<PaginaProductos />} />
@@ -52,6 +61,10 @@ export default function App() {
           <Route path="/ofertas" element={<PaginaOfertas />} />
           <Route path="/carrito" element={<PaginaCarrito />} />
           <Route path="/compra-fallida" element={<PaginaCompraFallida />} />
+          <Route path="/nosotros" element={<PaginaNosotros />} />
+          <Route path="/blog" element={<PaginaBlog />} />
+          <Route path="/blog/:id" element={<PaginaBlogDetalle />} />
+          <Route path="/contacto" element={<PaginaContacto />} />
           <Route path="/login" element={<PaginaLogin />} />
           <Route path="/registro" element={<PaginaRegistro />} />
 
@@ -69,6 +82,7 @@ export default function App() {
             <Route path="usuarios" element={<PaginaAdminUsuarios />} />
             <Route path="usuarios/nuevo" element={<PaginaAdminUsuarioFormulario />} />
             <Route path="usuarios/:id/editar" element={<PaginaAdminUsuarioFormulario />} />
+            <Route path="mensajes" element={<PaginaAdminMensajes />} />
           </Route>
 
           {/* Boletas (lista y detalle): vendedor y administrador. */}
