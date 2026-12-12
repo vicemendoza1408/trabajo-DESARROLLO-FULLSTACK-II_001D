@@ -25,6 +25,8 @@ import PaginaBoletaDetalle from "./pages/PaginaBoletaDetalle.jsx";
 import PaginaVendedorProductos from "./pages/PaginaVendedorProductos.jsx";
 import PaginaVendedorProductoDetalle from "./pages/PaginaVendedorProductoDetalle.jsx";
 import RutaProtegida from "./components/RutaProtegida.jsx";
+import LayoutAdmin from "./components/LayoutAdmin.jsx";
+import PaginaAdminInicio from "./pages/PaginaAdminInicio.jsx";
 import { ROLES } from "./utils/constantes.js";
 
 // Qué roles pueden usar cada grupo de rutas protegidas.
@@ -58,15 +60,16 @@ export default function App() {
           <Route path="/compra-exitosa/:idPedido" element={<RutaProtegida roles={COMPRADORES}><PaginaCompraExitosa /></RutaProtegida>} />
           <Route path="/mis-compras" element={<RutaProtegida roles={COMPRADORES}><PaginaMisCompras /></RutaProtegida>} />
 
-          {/* Administración de productos: solo el administrador. */}
-          <Route path="/admin" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdmin /></RutaProtegida>} />
-          <Route path="/admin/productos/nuevo" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminProductoFormulario /></RutaProtegida>} />
-          <Route path="/admin/productos/:id/editar" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminProductoFormulario /></RutaProtegida>} />
-
-          {/* Mantenedor de usuarios: solo el administrador. */}
-          <Route path="/admin/usuarios" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminUsuarios /></RutaProtegida>} />
-          <Route path="/admin/usuarios/nuevo" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminUsuarioFormulario /></RutaProtegida>} />
-          <Route path="/admin/usuarios/:id/editar" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminUsuarioFormulario /></RutaProtegida>} />
+          {/* Panel de administración: solo el administrador. Todas sus páginas comparten el menú lateral (LayoutAdmin). */}
+          <Route path="/admin" element={<RutaProtegida roles={[ROLES.ADMIN]}><LayoutAdmin /></RutaProtegida>}>
+            <Route index element={<PaginaAdminInicio />} />
+            <Route path="productos" element={<PaginaAdmin />} />
+            <Route path="productos/nuevo" element={<PaginaAdminProductoFormulario />} />
+            <Route path="productos/:id/editar" element={<PaginaAdminProductoFormulario />} />
+            <Route path="usuarios" element={<PaginaAdminUsuarios />} />
+            <Route path="usuarios/nuevo" element={<PaginaAdminUsuarioFormulario />} />
+            <Route path="usuarios/:id/editar" element={<PaginaAdminUsuarioFormulario />} />
+          </Route>
 
           {/* Boletas (lista y detalle): vendedor y administrador. */}
           <Route path="/boletas" element={<RutaProtegida roles={PERSONAL}><PaginaBoletas /></RutaProtegida>} />

@@ -25,7 +25,7 @@ export default function PaginaAdminProductoFormulario() {
     return (
       <div className="container py-5">
         <h1 className="h2 fw-bold">Producto no encontrado</h1>
-        <Link to="/admin">Volver al panel</Link>
+        <Link to="/admin/productos">Volver a productos</Link>
       </div>
     );
   }
@@ -39,7 +39,7 @@ export default function PaginaAdminProductoFormulario() {
       } else {
         await apiCrearProducto(datosProducto);
       }
-      navigate("/admin");
+      navigate("/admin/productos");
     } catch (errorApi) {
       // El backend vuelve a validar: sus errores por campo se muestran junto a cada campo.
       setErroresServidor(errorApi.errores ?? {});
