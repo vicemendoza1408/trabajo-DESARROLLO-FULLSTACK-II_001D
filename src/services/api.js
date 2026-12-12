@@ -130,7 +130,7 @@ export function apiProducto(id) {
 }
 
 // ---------- Administración de productos (solo ADMIN) ----------
-// "datos" lleva: nombre, descripcion, precio, descuentoPorcentaje, idCategoria e imagen.
+// "datos" lleva: codigo, nombre, descripcion, precio, stock, stockCritico, descuentoPorcentaje, idCategoria e imagen.
 
 export function apiCrearProducto(datos) {
   return solicitar("/productos", { metodo: "POST", cuerpo: datos });
@@ -142,6 +142,11 @@ export function apiActualizarProducto(id, datos) {
 
 export function apiEliminarProducto(id) {
   return solicitar(`/productos/${id}`, { metodo: "DELETE" });
+}
+
+// Productos con stock igual o menor a su stock crítico (ADMIN y VENDEDOR).
+export function apiStockCritico() {
+  return solicitar("/productos/stock-critico");
 }
 
 // ---------- Boletas (compras) ----------

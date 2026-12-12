@@ -8,11 +8,17 @@ const IMAGEN_POR_DEFECTO = "/img/placeholder.svg";
 // Valores iniciales: vacíos para crear, o los datos del producto para editar.
 function valoresIniciales(producto) {
   if (!producto) {
-    return { nombre: "", descripcion: "", precio: "", descuentoPorcentaje: "0", idCategoria: "" };
+    return {
+      codigo: "", nombre: "", descripcion: "", precio: "", stock: "", stockCritico: "",
+      descuentoPorcentaje: "0", idCategoria: "",
+    };
   }
   return {
+    codigo: producto.codigo ?? "",
     nombre: producto.nombre,
-    descripcion: producto.descripcion,
+    descripcion: producto.descripcion ?? "",
+    stock: String(producto.stock ?? 0),
+    stockCritico: producto.stockCritico === null || producto.stockCritico === undefined ? "" : String(producto.stockCritico),
     precio: String(producto.precio),
     descuentoPorcentaje: String(producto.descuentoPorcentaje),
     idCategoria: producto.idCategoria,
@@ -45,9 +51,12 @@ export default function FormularioProducto({ productoInicial = null, categorias,
     }
 
     onGuardar({
+      codigo: campos.codigo.trim().toUpperCase(),
       nombre: campos.nombre.trim(),
       descripcion: campos.descripcion.trim(),
       precio: Number(campos.precio),
+      stock: Number(campos.stock),
+      stockCritico: campos.stockCritico === "" ? null : Number(campos.stockCritico), // vacío = sin alerta
       descuentoPorcentaje: Number(campos.descuentoPorcentaje || 0), // descuento vacío = 0
       idCategoria: campos.idCategoria,
       imagen: productoInicial ? productoInicial.imagen : IMAGEN_POR_DEFECTO,
@@ -56,12 +65,25 @@ export default function FormularioProducto({ productoInicial = null, categorias,
 
   return (
     <form onSubmit={manejarEnvio} noValidate>
-      <CampoFormulario etiqueta="Nombre" nombre="nombre" valor={campos.nombre} error={errores.nombre}
+      <CampoFormulario etiqueta="Código" nombre="codigo" valor={campos.codigo} error={errores.codigo}
+        onCambiar={(valor) => actualizarCampo("codigo", valor)} ayuda="Mínimo 3 caracteres. Ejemplo: PLR-003." />
+      <CampoFormulario etiqueta="Nombre" nombre="nombre" valor={campos.nombre} error={errores.nombre} maxLength={100}
         onCambiar={(valor) => actualizarCampo("nombre", valor)} />
-      <CampoFormulario etiqueta="Descripción" nombre="descripcion" valor={campos.descripcion}
-        onCambiar={(valor) => actualizarCampo("descripcion", valor)} />
+      <CampoFormulario etiqueta="Descripción" nombre="descripcion" valor={campos.descripcion} error={errores.descripcion}
+        maxLength={500} onCambiar={(valor) => actualizarCampo("descripcion", valor)} ayuda="Opcional, máximo 500 caracteres." />
       <CampoFormulario etiqueta="Precio (CLP)" nombre="precio" tipo="number" valor={campos.precio}
-        error={errores.precio} onCambiar={(valor) => actualizarCampo("precio", valor)} />
+        error={errores.precio} onCambiar={(valor) => actualizarCampo("precio", valor)} ayuda="0 = producto gratis." />
+      <div className="row">
+        <div className="col-sm-6">
+          <CampoFormulario etiqueta="Stock" nombre="stock" tipo="number" valor={campos.stock} error={errores.stock}
+            onCambiar={(valor) => actualizarCampo("stock", valor)} />
+        </div>
+        <div className="col-sm-6">
+          <CampoFormulario etiqueta="Stock crítico" nombre="stockCritico" tipo="number" valor={campos.stockCritico}
+            error={errores.stockCritico} onCambiar={(valor) => actualizarCampo("stockCritico", valor)}
+            ayuda="Opcional: avisa cuando el stock llegue a este número." />
+        </div>
+      </div>
       <CampoFormulario etiqueta="Descuento (%)" nombre="descuentoPorcentaje" tipo="number"
         valor={campos.descuentoPorcentaje} error={errores.descuentoPorcentaje}
         onCambiar={(valor) => actualizarCampo("descuentoPorcentaje", valor)} />

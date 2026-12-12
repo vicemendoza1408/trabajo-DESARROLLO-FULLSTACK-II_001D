@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { formatearPrecio } from "../utils/precios.js";
+import { tieneStockBajo } from "../utils/validaciones.js";
 
 // Tabla de productos del panel. La usan el administrador (con editar y eliminar)
 // y el vendedor (solo lectura, con un enlace al detalle).
@@ -26,20 +27,27 @@ export default function TablaProductosAdmin({ productos, categorias, soloLectura
       <table className="table align-middle">
         <thead>
           <tr>
+            <th className="d-none d-lg-table-cell">Código</th>
             <th>Producto</th>
             <th className="d-none d-md-table-cell">Categoría</th>
             <th>Precio</th>
             <th className="d-none d-sm-table-cell">Descuento</th>
+            <th>Stock</th>
             <th />
           </tr>
         </thead>
         <tbody>
           {productos.map((producto) => (
-            <tr key={producto.id}>
+            <tr key={producto.id} className={tieneStockBajo(producto) ? "table-warning" : undefined}>
+              <td className="d-none d-lg-table-cell">{producto.codigo}</td>
               <td>{producto.nombre}</td>
               <td className="d-none d-md-table-cell">{nombreCategoria(producto.idCategoria)}</td>
               <td>{formatearPrecio(producto.precio)}</td>
               <td className="d-none d-sm-table-cell">{producto.descuentoPorcentaje}%</td>
+              <td>
+                {producto.stock}
+                {tieneStockBajo(producto) && <span className="badge bg-danger ms-2">Stock crítico</span>}
+              </td>
               <td className="text-end text-nowrap">
                 {soloLectura ? (
                   <Link className="btn btn-sm btn-outline-dark" to={`/vendedor/productos/${producto.id}`}>

@@ -35,18 +35,41 @@ export function validarDatosCheckout(datos) {
   return errores;
 }
 
-// Validación del formulario de producto del panel de administración.
+// Validación del formulario de producto del panel de administración (reglas del enunciado):
+//   código obligatorio, mínimo 3 caracteres; nombre obligatorio, máximo 100; descripción opcional, máximo 500;
+//   precio obligatorio, mínimo 0 (0 = producto gratis; en pesos chilenos no se usan decimales);
+//   stock obligatorio, entero mayor o igual a 0; stock crítico opcional, entero mayor o igual a 0;
+//   descuento entre 0 y 100; categoría obligatoria.
 // Recibe los campos tal como los escribe el usuario (texto) y la lista de categorías válidas.
 export function validarProducto(datos, categorias) {
   const errores = {};
+  const texto = (campo) => String(datos[campo] ?? "").trim();
+  const esEnteroNoNegativo = (valor) => valor !== "" && Number.isInteger(Number(valor)) && Number(valor) >= 0;
 
-  if (!datos.nombre || datos.nombre.trim() === "") {
-    errores.nombre = "Ingresa el nombre del producto.";
+  if (texto("codigo").length < 3) {
+    errores.codigo = "El código debe tener al menos 3 caracteres.";
   }
 
-  const precio = Number(datos.precio);
-  if (!Number.isInteger(precio) || precio <= 0) {
-    errores.precio = "El precio debe ser un número entero mayor que 0.";
+  if (texto("nombre") === "") {
+    errores.nombre = "Ingresa el nombre del producto.";
+  } else if (texto("nombre").length > 100) {
+    errores.nombre = "El nombre puede tener como máximo 100 caracteres.";
+  }
+
+  if (texto("descripcion").length > 500) {
+    errores.descripcion = "La descripción puede tener como máximo 500 caracteres.";
+  }
+
+  if (!esEnteroNoNegativo(texto("precio"))) {
+    errores.precio = "El precio debe ser un número entero mayor o igual a 0.";
+  }
+
+  if (!esEnteroNoNegativo(texto("stock"))) {
+    errores.stock = "El stock debe ser un número entero mayor o igual a 0.";
+  }
+
+  if (texto("stockCritico") !== "" && !esEnteroNoNegativo(texto("stockCritico"))) {
+    errores.stockCritico = "El stock crítico debe ser un número entero mayor o igual a 0.";
   }
 
   // Si el descuento viene vacío, se considera 0.
@@ -60,6 +83,11 @@ export function validarProducto(datos, categorias) {
   }
 
   return errores;
+}
+
+// true si el producto tiene stock crítico definido y su stock llegó a ese número o menos.
+export function tieneStockBajo(producto) {
+  return producto.stockCritico !== null && producto.stockCritico !== undefined && producto.stock <= producto.stockCritico;
 }
 
 // ---------- Reglas del enunciado para usuarios (registro y mantenedor) ----------
@@ -175,5 +203,22 @@ export function validarUsuario(datos, { esNuevo = true, conRol = false, conConfi
     errores.rol = "Selecciona un tipo de usuario.";
   }
 
+  return errores;
+}
+
+// ---------- Inicio de sesión (reglas del enunciado) ----------
+// Correo: obligatorio, máximo 100 y solo dominios permitidos. Contraseña: obligatoria, entre 4 y 10 caracteres.
+export function validarLogin(correo, contrasena) {
+  const errores = {};
+  if ((correo || "").trim() === "") {
+    errores.correo = "Ingresa tu correo.";
+  } else if (!esCorreoPermitido(correo)) {
+    errores.correo = MENSAJE_CORREO;
+  }
+  if ((contrasena || "") === "") {
+    errores.contrasena = "Ingresa tu contraseña.";
+  } else if (contrasena.length < 4 || contrasena.length > 10) {
+    errores.contrasena = "La contraseña debe tener entre 4 y 10 caracteres.";
+  }
   return errores;
 }
