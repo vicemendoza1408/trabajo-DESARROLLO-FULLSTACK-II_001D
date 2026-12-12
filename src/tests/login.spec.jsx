@@ -38,9 +38,9 @@ describe("FormularioLogin", () => {
     render(<FormularioLogin onIniciarSesion={() => {}} />);
 
     const campoCorreo = screen.getByLabelText("Correo");
-    fireEvent.change(campoCorreo, { target: { value: "cliente@fuma.cl" } });
+    fireEvent.change(campoCorreo, { target: { value: "cliente@gmail.com" } });
 
-    expect(campoCorreo.value).toBe("cliente@fuma.cl");
+    expect(campoCorreo.value).toBe("cliente@gmail.com");
   });
 
   // Evento submit: envía el correo y la contraseña escritos.
@@ -48,11 +48,11 @@ describe("FormularioLogin", () => {
     const espia = jasmine.createSpy("onIniciarSesion");
     render(<FormularioLogin onIniciarSesion={espia} />);
 
-    fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "admin@fuma.cl" } });
+    fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "admin@duoc.cl" } });
     fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: "admin123" } });
     fireEvent.click(screen.getByRole("button", { name: "Ingresar" }));
 
-    expect(espia).toHaveBeenCalledWith("admin@fuma.cl", "admin123");
+    expect(espia).toHaveBeenCalledWith("admin@duoc.cl", "admin123");
   });
 });
 
@@ -84,14 +84,27 @@ describe("PaginaLogin", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ingresar" }));
   }
 
-  // Validación: con campos vacíos muestra un aviso y ni siquiera consulta al backend.
+  // Validación: con campos vacíos muestra el error de cada campo y ni siquiera consulta al backend.
   it("muestra un aviso cuando los campos están vacíos", () => {
     const espia = simularApi({});
     renderizarLogin();
 
     fireEvent.click(screen.getByRole("button", { name: "Ingresar" }));
 
-    expect(screen.getByRole("alert").textContent).toBe("Completa el correo y la contraseña.");
+    expect(screen.getByText("Ingresa tu correo.")).toBeTruthy();
+    expect(screen.getByText("Ingresa tu contraseña.")).toBeTruthy();
+    expect(espia).not.toHaveBeenCalled();
+  });
+
+  // Reglas del enunciado: dominio permitido y contraseña de 4 a 10 caracteres.
+  it("no consulta al backend si el correo o la contraseña no cumplen las reglas", () => {
+    const espia = simularApi({});
+    renderizarLogin();
+
+    ingresar("cliente@hotmail.com", "abc");
+
+    expect(screen.getByText(/Usa un correo @duoc.cl/)).toBeTruthy();
+    expect(screen.getByText("La contraseña debe tener entre 4 y 10 caracteres.")).toBeTruthy();
     expect(espia).not.toHaveBeenCalled();
   });
 
@@ -100,7 +113,7 @@ describe("PaginaLogin", () => {
     simularApi({ "POST /auth/login": fallo(401, "Correo o contraseña incorrectos.") });
     renderizarLogin();
 
-    ingresar("cliente@fuma.cl", "mala");
+    ingresar("cliente@gmail.com", "mala");
 
     expect((await screen.findByRole("alert")).textContent).toBe("Correo o contraseña incorrectos.");
     expect(window.localStorage.getItem(CLAVE_TOKEN)).toBeNull();
@@ -110,7 +123,7 @@ describe("PaginaLogin", () => {
     spyOn(window, "fetch").and.callFake(() => Promise.reject(new TypeError("Failed to fetch")));
     renderizarLogin();
 
-    ingresar("cliente@fuma.cl", "cliente123");
+    ingresar("cliente@gmail.com", "cliente123");
 
     expect((await screen.findByRole("alert")).textContent).toContain("No se pudo conectar con el servidor");
   });
@@ -120,10 +133,10 @@ describe("PaginaLogin", () => {
     const espia = simularApi({ "POST /auth/login": ok({ token: "token-cliente", usuario: USUARIO_CLIENTE }) });
     renderizarLogin();
 
-    ingresar("cliente@fuma.cl", "cliente123");
+    ingresar("cliente@gmail.com", "cliente123");
     await screen.findByRole("heading", { name: "Tienda" });
 
-    expect(llamadasA(espia, "POST /auth/login")[0].cuerpo).toEqual({ correo: "cliente@fuma.cl", contrasena: "cliente123" });
+    expect(llamadasA(espia, "POST /auth/login")[0].cuerpo).toEqual({ correo: "cliente@gmail.com", contrasena: "cliente123" });
     expect(window.localStorage.getItem(CLAVE_TOKEN)).toBe("token-cliente");
   });
 
@@ -131,7 +144,7 @@ describe("PaginaLogin", () => {
     simularApi({ "POST /auth/login": ok({ token: "t", usuario: USUARIO_ADMIN }) });
     renderizarLogin();
 
-    ingresar("admin@fuma.cl", "admin123");
+    ingresar("admin@duoc.cl", "admin123");
 
     expect(await screen.findByRole("heading", { name: "Panel de administración" })).toBeTruthy();
   });
@@ -140,7 +153,7 @@ describe("PaginaLogin", () => {
     simularApi({ "POST /auth/login": ok({ token: "t", usuario: USUARIO_VENDEDOR }) });
     renderizarLogin();
 
-    ingresar("vendedor@fuma.cl", "vendedor123");
+    ingresar("vendedor@duoc.cl", "vende123");
 
     expect(await screen.findByRole("heading", { name: "Boletas" })).toBeTruthy();
   });
@@ -150,7 +163,7 @@ describe("PaginaLogin", () => {
     simularApi({ "POST /auth/login": ok({ token: "t", usuario: USUARIO_CLIENTE }) });
     renderizarLogin({ pathname: "/login", state: { desde: "/checkout" } });
 
-    ingresar("cliente@fuma.cl", "cliente123");
+    ingresar("cliente@gmail.com", "cliente123");
 
     expect(await screen.findByRole("heading", { name: "Finalizar compra" })).toBeTruthy();
   });

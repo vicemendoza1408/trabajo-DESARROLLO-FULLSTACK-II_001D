@@ -27,15 +27,15 @@ export const CATEGORIAS = [
 ];
 
 export const PRODUCTOS = [
-  { id: 1, nombre: "Polerón negro", descripcion: "Algodón", precio: 29990, descuentoPorcentaje: 0, idCategoria: "polerones", imagen: "/img/placeholder.svg" },
-  { id: 2, nombre: "Polera blanca", descripcion: "Básica", precio: 9990, descuentoPorcentaje: 20, idCategoria: "poleras", imagen: "/img/placeholder.svg" },
-  { id: 3, nombre: "Gorro de lana", descripcion: "Talla única", precio: 6990, descuentoPorcentaje: 10, idCategoria: "accesorios", imagen: "/img/placeholder.svg" },
-  { id: 4, nombre: "Cinturón de cuero", descripcion: "Café", precio: 12990, descuentoPorcentaje: 0, idCategoria: "accesorios", imagen: "/img/placeholder.svg" },
+  { id: 1, codigo: "PLN-001", stock: 20, stockCritico: 5, nombre: "Polerón negro", descripcion: "Algodón", precio: 29990, descuentoPorcentaje: 0, idCategoria: "polerones", imagen: "/img/placeholder.svg" },
+  { id: 2, codigo: "PLR-001", stock: 15, stockCritico: 5, nombre: "Polera blanca", descripcion: "Básica", precio: 9990, descuentoPorcentaje: 20, idCategoria: "poleras", imagen: "/img/placeholder.svg" },
+  { id: 3, codigo: "ACC-001", stock: 3, stockCritico: 5, nombre: "Gorro de lana", descripcion: "Talla única", precio: 6990, descuentoPorcentaje: 10, idCategoria: "accesorios", imagen: "/img/placeholder.svg" },
+  { id: 4, codigo: "ACC-002", stock: 8, stockCritico: null, nombre: "Cinturón de cuero", descripcion: "Café", precio: 12990, descuentoPorcentaje: 0, idCategoria: "accesorios", imagen: "/img/placeholder.svg" },
 ];
 
-export const USUARIO_CLIENTE = { id: 1, nombre: "Cliente Demo", correo: "cliente@fuma.cl", telefono: "912345678", direccion: "Av. Principal 123", rol: "CLIENTE" };
-export const USUARIO_VENDEDOR = { id: 2, nombre: "Vendedor Demo", correo: "vendedor@fuma.cl", telefono: "923456789", direccion: "Calle 2", rol: "VENDEDOR" };
-export const USUARIO_ADMIN = { id: 3, nombre: "Administrador Fuma", correo: "admin@fuma.cl", telefono: "934567890", direccion: "Calle 3", rol: "ADMIN" };
+export const USUARIO_CLIENTE = { id: 1, nombre: "Cliente Demo", correo: "cliente@gmail.com", telefono: "912345678", direccion: "Av. Principal 123", rol: "CLIENTE" };
+export const USUARIO_VENDEDOR = { id: 2, nombre: "Vendedor Demo", correo: "vendedor@duoc.cl", telefono: "923456789", direccion: "Calle 2", rol: "VENDEDOR" };
+export const USUARIO_ADMIN = { id: 3, nombre: "Administrador Fuma", correo: "admin@duoc.cl", telefono: "934567890", direccion: "Calle 3", rol: "ADMIN" };
 
 export const BOLETA = {
   id: 5,

@@ -74,7 +74,9 @@ describe("FormularioProducto", () => {
 
     expect(espiaGuardar).not.toHaveBeenCalled();
     expect(screen.getByText("Ingresa el nombre del producto.")).toBeTruthy();
-    expect(screen.getByText("El precio debe ser un número entero mayor que 0.")).toBeTruthy();
+    expect(screen.getByText("El precio debe ser un número entero mayor o igual a 0.")).toBeTruthy();
+    expect(screen.getByText("El código debe tener al menos 3 caracteres.")).toBeTruthy();
+    expect(screen.getByText("El stock debe ser un número entero mayor o igual a 0.")).toBeTruthy();
   });
 
   // Estado inicial al editar: los campos vienen cargados con el producto.
@@ -89,13 +91,19 @@ describe("FormularioProducto", () => {
     const espiaGuardar = jasmine.createSpy("onGuardar");
     render(<FormularioProducto categorias={CATEGORIAS} onGuardar={espiaGuardar} />);
 
+    fireEvent.change(screen.getByLabelText("Código"), { target: { value: "acc-009" } });
     fireEvent.change(screen.getByLabelText("Nombre"), { target: { value: "Gorra negra" } });
     fireEvent.change(screen.getByLabelText("Precio (CLP)"), { target: { value: "7990" } });
+    fireEvent.change(screen.getByLabelText("Stock"), { target: { value: "12" } });
     fireEvent.change(screen.getByLabelText("Categoría"), { target: { value: "accesorios" } });
     fireEvent.click(screen.getByRole("button", { name: "Guardar producto" }));
 
     expect(espiaGuardar).toHaveBeenCalledTimes(1);
-    expect(espiaGuardar.calls.mostRecent().args[0].precio).toBe(7990);
+    const datos = espiaGuardar.calls.mostRecent().args[0];
+    expect(datos.precio).toBe(7990);
+    expect(datos.codigo).toBe("ACC-009");
+    expect(datos.stock).toBe(12);
+    expect(datos.stockCritico).toBeNull(); // vacío = sin alerta
   });
 
   // El backend vuelve a validar: sus errores por campo se muestran junto al campo.
@@ -190,7 +198,7 @@ describe("PaginaAdminProductoFormulario (crear y editar)", () => {
     return render(
       <MemoryRouter initialEntries={[ruta]}>
         <Routes>
-          <Route path="/admin" element={<h1>Panel de administración</h1>} />
+          <Route path="/admin/productos" element={<h1>Panel de administración</h1>} />
           <Route path="/admin/productos/nuevo" element={<PaginaAdminProductoFormulario />} />
           <Route path="/admin/productos/:id/editar" element={<PaginaAdminProductoFormulario />} />
         </Routes>
@@ -199,7 +207,9 @@ describe("PaginaAdminProductoFormulario (crear y editar)", () => {
   }
 
   async function llenarProductoNuevo() {
-    fireEvent.change(await screen.findByLabelText("Nombre"), { target: { value: "Gorra negra" } });
+    fireEvent.change(await screen.findByLabelText("Código"), { target: { value: "ACC-009" } });
+    fireEvent.change(screen.getByLabelText("Stock"), { target: { value: "10" } });
+    fireEvent.change(screen.getByLabelText("Nombre"), { target: { value: "Gorra negra" } });
     fireEvent.change(screen.getByLabelText("Precio (CLP)"), { target: { value: "7990" } });
     fireEvent.change(screen.getByLabelText("Categoría"), { target: { value: "accesorios" } });
     fireEvent.click(screen.getByRole("button", { name: "Guardar producto" }));
@@ -261,5 +271,28 @@ describe("PaginaAdminProductoFormulario (crear y editar)", () => {
     renderizarFormulario("/admin/productos/999/editar");
 
     expect(await screen.findByRole("heading", { name: "Producto no encontrado" })).toBeTruthy();
+  });
+});
+
+// Alerta de stock crítico en la tabla y regla de stock bajo.
+describe("stock crítico", () => {
+  it("destaca en la tabla los productos con stock crítico", () => {
+    render(
+      <MemoryRouter>
+        <TablaProductosAdmin productos={PRODUCTOS} categorias={CATEGORIAS} onEliminar={() => {}} />
+      </MemoryRouter>
+    );
+
+    // Solo el gorro (stock 3, crítico 5) tiene la alerta; el cinturón no tiene stock crítico definido.
+    expect(screen.getAllByText("Stock crítico").length).toBe(1);
+    expect(screen.getByText("ACC-001").closest("tr").className).toContain("table-warning");
+  });
+
+  it("carga código, stock y stock crítico al editar", () => {
+    render(<FormularioProducto productoInicial={PRODUCTOS[2]} categorias={CATEGORIAS} onGuardar={() => {}} />);
+
+    expect(screen.getByLabelText("Código").value).toBe("ACC-001");
+    expect(screen.getByLabelText("Stock").value).toBe("3");
+    expect(screen.getByLabelText("Stock crítico").value).toBe("5");
   });
 });

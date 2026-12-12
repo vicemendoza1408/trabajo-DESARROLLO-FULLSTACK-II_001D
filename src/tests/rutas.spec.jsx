@@ -24,6 +24,8 @@ describe("rutas de la aplicación", () => {
       "GET /productos/3": ok(PRODUCTOS[2]),
       "GET /categorias": ok(CATEGORIAS),
       "GET /boletas": ok([BOLETA]),
+      "GET /usuarios": ok([usuario]),
+      "GET /productos/stock-critico": ok([]),
     });
     return render(
       <MemoryRouter initialEntries={[ruta]}>
