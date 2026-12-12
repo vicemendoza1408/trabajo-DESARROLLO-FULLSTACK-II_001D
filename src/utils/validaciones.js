@@ -61,3 +61,119 @@ export function validarProducto(datos, categorias) {
 
   return errores;
 }
+
+// ---------- Reglas del enunciado para usuarios (registro y mantenedor) ----------
+
+// Solo se aceptan correos de estos dominios (registro, login, contacto y mantenedor de usuarios).
+export const DOMINIOS_PERMITIDOS = ["@duoc.cl", "@profesor.duoc.cl", "@gmail.com"];
+export const MENSAJE_CORREO = "Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com (máximo 100 caracteres).";
+
+export function esCorreoPermitido(correo) {
+  const limpio = (correo || "").trim().toLowerCase();
+  if (limpio === "" || limpio.length > 100 || !/^[^\s@]+@[^\s@]+$/.test(limpio)) {
+    return false;
+  }
+  return DOMINIOS_PERMITIDOS.some((dominio) => limpio.endsWith(dominio));
+}
+
+// Deja el RUN sin puntos, guion ni espacios y en mayúscula: "12.345.678-k" -> "12345678K".
+export function normalizarRun(run) {
+  return (run || "").replace(/[.\-\s]/g, "").toUpperCase();
+}
+
+// Calcula el dígito verificador con el módulo 11 (multiplicadores 2, 3, 4, 5, 6, 7, 2, 3...).
+export function calcularDigitoVerificador(cuerpo) {
+  let suma = 0;
+  let multiplicador = 2;
+  for (let i = cuerpo.length - 1; i >= 0; i--) {
+    suma += Number(cuerpo[i]) * multiplicador;
+    multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
+  }
+  const resultado = 11 - (suma % 11);
+  if (resultado === 11) {
+    return "0";
+  }
+  if (resultado === 10) {
+    return "K";
+  }
+  return String(resultado);
+}
+
+// RUN válido: entre 7 y 9 caracteres sin puntos ni guion y con el dígito verificador correcto.
+export function esRunValido(run) {
+  const limpio = normalizarRun(run);
+  if (!/^\d{6,8}[\dK]$/.test(limpio)) {
+    return false;
+  }
+  return calcularDigitoVerificador(limpio.slice(0, -1)) === limpio.slice(-1);
+}
+
+// Valida el formulario de usuario. Opciones:
+//   esNuevo: al crear la contraseña es obligatoria; al editar puede quedar vacía (no se cambia).
+//   conRol: el mantenedor del administrador pide el tipo de usuario; el registro no.
+//   conConfirmacion: el registro pide repetir la contraseña.
+export function validarUsuario(datos, { esNuevo = true, conRol = false, conConfirmacion = false } = {}) {
+  const errores = {};
+  const texto = (campo) => (datos[campo] || "").trim();
+
+  if (texto("run") === "") {
+    errores.run = "Ingresa el RUN.";
+  } else if (!esRunValido(datos.run)) {
+    errores.run = "El RUN no es válido. Escríbelo sin puntos ni guion, por ejemplo 12345678K.";
+  }
+
+  if (texto("nombre") === "") {
+    errores.nombre = "Ingresa el nombre.";
+  } else if (texto("nombre").length > 50) {
+    errores.nombre = "El nombre puede tener como máximo 50 caracteres.";
+  }
+
+  if (texto("apellidos") === "") {
+    errores.apellidos = "Ingresa los apellidos.";
+  } else if (texto("apellidos").length > 100) {
+    errores.apellidos = "Los apellidos pueden tener como máximo 100 caracteres.";
+  }
+
+  if (!esCorreoPermitido(datos.correo)) {
+    errores.correo = MENSAJE_CORREO;
+  }
+
+  const contrasena = datos.contrasena || "";
+  if (esNuevo && contrasena === "") {
+    errores.contrasena = "Ingresa una contraseña.";
+  } else if (contrasena !== "" && (contrasena.length < 4 || contrasena.length > 10)) {
+    errores.contrasena = "La contraseña debe tener entre 4 y 10 caracteres.";
+  }
+  if (conConfirmacion && contrasena !== (datos.confirmacion || "")) {
+    errores.confirmacion = "Las contraseñas no coinciden.";
+  }
+
+  if (texto("telefono") !== "" && !/^9\d{8}$/.test(texto("telefono").replace(/\s/g, ""))) {
+    errores.telefono = "Ingresa un celular de 9 dígitos que comience con 9.";
+  }
+
+  // La fecha llega como "AAAA-MM-DD"; se compara como texto con la de hoy (mismo formato).
+  const hoy = new Date().toISOString().slice(0, 10);
+  if (texto("fechaNacimiento") !== "" && texto("fechaNacimiento") > hoy) {
+    errores.fechaNacimiento = "La fecha de nacimiento no puede ser futura.";
+  }
+
+  if (texto("region") === "") {
+    errores.region = "Selecciona una región.";
+  }
+  if (texto("comuna") === "") {
+    errores.comuna = "Selecciona una comuna.";
+  }
+
+  if (texto("direccion") === "") {
+    errores.direccion = "Ingresa la dirección.";
+  } else if (texto("direccion").length > 300) {
+    errores.direccion = "La dirección puede tener como máximo 300 caracteres.";
+  }
+
+  if (conRol && !["ADMIN", "VENDEDOR", "CLIENTE"].includes(datos.rol)) {
+    errores.rol = "Selecciona un tipo de usuario.";
+  }
+
+  return errores;
+}

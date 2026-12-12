@@ -91,6 +91,11 @@ export function apiLogin(correo, contrasena) {
   return solicitar("/auth/login", { metodo: "POST", cuerpo: { correo, contrasena } });
 }
 
+// Registra un cliente nuevo. Devuelve { token, usuario } igual que el login (queda con la sesión iniciada).
+export function apiRegistro(datos) {
+  return solicitar("/auth/registro", { metodo: "POST", cuerpo: datos });
+}
+
 // Entrega un token nuevo (con la duración completa) a partir de uno que aún no vence.
 export function apiRenovarToken() {
   return solicitar("/auth/refresh", { metodo: "POST" });
@@ -152,8 +157,35 @@ export function apiBoletas() {
   return solicitar("/boletas");
 }
 
+// Boletas del usuario que inició sesión ("Mis compras").
+export function apiMisBoletas() {
+  return solicitar("/boletas/mias");
+}
+
 // Detalle de una boleta. Un CLIENTE solo puede ver las suyas (si no, el backend responde 403).
 export function apiBoleta(id) {
   return solicitar(`/boletas/${id}`);
 }
 
+// ---------- Mantenedor de usuarios (solo ADMIN) ----------
+// "datos" lleva: run, nombre, apellidos, correo, contrasena, telefono, fechaNacimiento, region, comuna, direccion y rol.
+
+export function apiUsuarios() {
+  return solicitar("/usuarios");
+}
+
+export function apiUsuario(id) {
+  return solicitar(`/usuarios/${id}`);
+}
+
+export function apiCrearUsuario(datos) {
+  return solicitar("/usuarios", { metodo: "POST", cuerpo: datos });
+}
+
+export function apiActualizarUsuario(id, datos) {
+  return solicitar(`/usuarios/${id}`, { metodo: "PUT", cuerpo: datos });
+}
+
+export function apiEliminarUsuario(id) {
+  return solicitar(`/usuarios/${id}`, { metodo: "DELETE" });
+}

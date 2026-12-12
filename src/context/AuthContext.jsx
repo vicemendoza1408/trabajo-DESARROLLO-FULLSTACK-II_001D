@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { apiLogin, apiMe, apiRenovarToken, borrarToken, guardarToken, leerToken } from "../services/api.js";
+import { apiLogin, apiMe, apiRegistro, apiRenovarToken, borrarToken, guardarToken, leerToken } from "../services/api.js";
 import { EVENTO_SESION_EXPIRADA, MINUTOS_RENOVACION_TOKEN, ROLES } from "../utils/constantes.js";
 
 // Contexto de sesión: indica quién está conectado (cliente, vendedor o administrador).
@@ -62,6 +62,14 @@ export function AuthProvider({ children }) {
     return respuesta.usuario;
   }
 
+  // Registra un cliente y deja la sesión iniciada. Si los datos no son válidos lanza un ErrorApi (400).
+  async function registrarse(datos) {
+    const respuesta = await apiRegistro(datos);
+    guardarToken(respuesta.token);
+    setUsuario(respuesta.usuario);
+    return respuesta.usuario;
+  }
+
   function cerrarSesion() {
     borrarToken();
     setUsuario(null);
@@ -73,6 +81,7 @@ export function AuthProvider({ children }) {
     esAdmin: usuario !== null && usuario.rol === ROLES.ADMIN,
     esVendedor: usuario !== null && usuario.rol === ROLES.VENDEDOR,
     iniciarSesion,
+    registrarse,
     cerrarSesion,
   };
 
