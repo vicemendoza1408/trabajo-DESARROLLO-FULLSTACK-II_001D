@@ -80,11 +80,21 @@ export default function BarraNavegacion({ cantidadCarrito, usuario = null, onCer
             )}
 
             {usuario === null ? (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/login" onClick={cerrarMenu}>Ingresar</NavLink>
-              </li>
+              <>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/login" onClick={cerrarMenu}>Ingresar</NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/registro" onClick={cerrarMenu}>Registrarse</NavLink>
+                </li>
+              </>
             ) : (
               <>
+                {usuario.rol === ROLES.CLIENTE && (
+                  <li className="nav-item">
+                    <NavLink className="nav-link" to="/mis-compras" onClick={cerrarMenu}>Mis compras</NavLink>
+                  </li>
+                )}
                 {esAdmin && (
                   <>
                     <li className="nav-item">

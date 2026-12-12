@@ -13,6 +13,10 @@ import PaginaCheckout from "./pages/PaginaCheckout.jsx";
 import PaginaCompraExitosa from "./pages/PaginaCompraExitosa.jsx";
 import PaginaCompraFallida from "./pages/PaginaCompraFallida.jsx";
 import PaginaLogin from "./pages/PaginaLogin.jsx";
+import PaginaRegistro from "./pages/PaginaRegistro.jsx";
+import PaginaMisCompras from "./pages/PaginaMisCompras.jsx";
+import PaginaAdminUsuarios from "./pages/PaginaAdminUsuarios.jsx";
+import PaginaAdminUsuarioFormulario from "./pages/PaginaAdminUsuarioFormulario.jsx";
 import PaginaAdmin from "./pages/PaginaAdmin.jsx";
 import PaginaAdminProductoFormulario from "./pages/PaginaAdminProductoFormulario.jsx";
 import PaginaNoEncontrada from "./pages/PaginaNoEncontrada.jsx";
@@ -47,15 +51,22 @@ export default function App() {
           <Route path="/carrito" element={<PaginaCarrito />} />
           <Route path="/compra-fallida" element={<PaginaCompraFallida />} />
           <Route path="/login" element={<PaginaLogin />} />
+          <Route path="/registro" element={<PaginaRegistro />} />
 
           {/* Comprar: clientes y administradores con sesión (el vendedor no compra). */}
           <Route path="/checkout" element={<RutaProtegida roles={COMPRADORES}><PaginaCheckout /></RutaProtegida>} />
           <Route path="/compra-exitosa/:idPedido" element={<RutaProtegida roles={COMPRADORES}><PaginaCompraExitosa /></RutaProtegida>} />
+          <Route path="/mis-compras" element={<RutaProtegida roles={COMPRADORES}><PaginaMisCompras /></RutaProtegida>} />
 
           {/* Administración de productos: solo el administrador. */}
           <Route path="/admin" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdmin /></RutaProtegida>} />
           <Route path="/admin/productos/nuevo" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminProductoFormulario /></RutaProtegida>} />
           <Route path="/admin/productos/:id/editar" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminProductoFormulario /></RutaProtegida>} />
+
+          {/* Mantenedor de usuarios: solo el administrador. */}
+          <Route path="/admin/usuarios" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminUsuarios /></RutaProtegida>} />
+          <Route path="/admin/usuarios/nuevo" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminUsuarioFormulario /></RutaProtegida>} />
+          <Route path="/admin/usuarios/:id/editar" element={<RutaProtegida roles={[ROLES.ADMIN]}><PaginaAdminUsuarioFormulario /></RutaProtegida>} />
 
           {/* Boletas (lista y detalle): vendedor y administrador. */}
           <Route path="/boletas" element={<RutaProtegida roles={PERSONAL}><PaginaBoletas /></RutaProtegida>} />

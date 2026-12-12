@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import FormularioLogin from "../components/FormularioLogin.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { rutaInicioPorRol } from "../utils/roles.js";
@@ -33,6 +33,9 @@ export default function PaginaLogin() {
     <div className="container py-5" style={{ maxWidth: "480px" }}>
       <h1 className="h2 fw-bold mb-4">Ingresar</h1>
       <FormularioLogin onIniciarSesion={manejarInicioSesion} mensajeError={mensajeError} />
+      <p className="text-center mt-3 mb-0">
+        ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
+      </p>
     </div>
   );
 }
