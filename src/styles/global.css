@@ -130,3 +130,15 @@ body {
   color: var(--fuma-color-acento);
   text-decoration: underline;
 }
+
+/* Con sesión de administrador la barra tiene muchas opciones: se evita que los textos se partan en dos líneas. */
+.fuma-navbar .nav-link {
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .fuma-navbar .nav-link {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+}

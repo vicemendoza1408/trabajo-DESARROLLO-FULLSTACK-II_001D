@@ -34,7 +34,7 @@ export default function BarraNavegacion({ cantidadCarrito, usuario = null, onCer
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark fuma-navbar">
-      <div className="container">
+      <div className="container-fluid px-lg-4">
         <Link className="navbar-brand fw-bold d-flex align-items-center gap-2" to={esVendedor ? "/boletas" : "/"} onClick={cerrarMenu}>
           <img src="/img/logo-fuma.svg" alt="" width="32" height="32" />
           Fuma
